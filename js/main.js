@@ -547,13 +547,10 @@ if (sections.length && navLinks.length) {
 }
 
 const videoModal = document.querySelector("[data-video-modal]");
-const videoPicker = document.querySelector("[data-video-picker]");
 const videoLibraryElement = document.querySelector("[data-video-library]");
 
 if (videoModal) {
   const player = videoModal.querySelector("video");
-  const pickerTitle = videoPicker?.querySelector("[data-video-picker-title]");
-  const pickerOptions = videoPicker?.querySelector("[data-video-picker-options]");
   let videoLibrary = {};
 
   try {
@@ -574,21 +571,46 @@ if (videoModal) {
 
   document.querySelectorAll("[data-video-group]").forEach((button) => {
     button.addEventListener("click", () => {
-      if (!videoPicker || !pickerTitle || !pickerOptions) {
+      const choices = button.closest(".video-format-card")?.querySelector("[data-video-choices]");
+      if (!choices) {
+        return;
+      }
+
+      const isExpanded = button.getAttribute("aria-expanded") === "true";
+      document.querySelectorAll("[data-video-group]").forEach((otherButton) => {
+        if (otherButton === button) {
+          return;
+        }
+
+        otherButton.setAttribute("aria-expanded", "false");
+        const otherChoices = otherButton.closest(".video-format-card")?.querySelector("[data-video-choices]");
+        if (otherChoices) {
+          otherChoices.hidden = true;
+          otherChoices.replaceChildren();
+        }
+      });
+
+      if (isExpanded) {
+        button.setAttribute("aria-expanded", "false");
+        choices.hidden = true;
+        choices.replaceChildren();
         return;
       }
 
       const videos = videoLibrary[button.dataset.videoGroup] || [];
-      const category = button.closest(".video-format-card")?.querySelector("h3")?.textContent.trim();
-      pickerTitle.textContent = category ? `Choose a ${category} video` : "Choose a sample";
-      pickerOptions.replaceChildren();
+      const intro = document.createElement("p");
+      intro.className = "video-format-card__choices-label";
+      intro.textContent = "Choose a video to play";
+
+      const grid = document.createElement("div");
+      grid.className = "video-format-card__choice-grid";
 
       videos.forEach((video) => {
         const option = document.createElement("button");
         option.type = "button";
-        option.className = "video-picker__option";
-        option.dataset.selectedVideo = video.src;
+        option.className = "video-format-card__choice";
         option.setAttribute("aria-label", `Play ${video.title}`);
+        option.addEventListener("click", () => playVideo(video.src));
 
         const poster = document.createElement("img");
         poster.src = video.poster;
@@ -602,24 +624,15 @@ if (videoModal) {
         label.textContent = video.title;
 
         option.append(poster, label);
-        pickerOptions.append(option);
+        grid.append(option);
       });
 
-      if (videos.length && !videoPicker.open) {
-        videoPicker.showModal();
+      if (videos.length) {
+        choices.replaceChildren(intro, grid);
+        choices.hidden = false;
+        button.setAttribute("aria-expanded", "true");
       }
     });
-  });
-
-  pickerOptions?.addEventListener("click", (event) => {
-    const option = event.target.closest("[data-selected-video]");
-    if (!option) {
-      return;
-    }
-
-    const source = option.dataset.selectedVideo;
-    videoPicker.close();
-    playVideo(source);
   });
 
   document.querySelectorAll("[data-video]").forEach((button) => {
@@ -632,12 +645,6 @@ if (videoModal) {
   videoModal.addEventListener("click", (event) => {
     if (event.target === videoModal) {
       videoModal.close();
-    }
-  });
-
-  videoPicker?.addEventListener("click", (event) => {
-    if (event.target === videoPicker) {
-      videoPicker.close();
     }
   });
 
