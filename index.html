@@ -488,7 +488,7 @@
                 </div>
               </article>
               <article class="video-format-card">
-                <button type="button" class="video-format-card__media video-format-card__media--ai" data-video-group="ai" aria-controls="ai-video-choices" aria-expanded="false" aria-label="Show AI-generated video choices">
+                <button type="button" class="video-format-card__media video-format-card__media--ai" data-video-group="ai" aria-haspopup="dialog" aria-controls="video-picker" aria-label="Choose an AI-generated video to play">
                   <img src="assets/videos/ai.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async" />
                   <span class="video-format-card__play" aria-hidden="true"></span>
                   <span class="video-format-card__badge">2 videos</span>
@@ -498,10 +498,9 @@
                   <h3>AI-Generated Videos</h3>
                   <p>Choose from two AI video examples made for fresh visual storytelling.</p>
                 </div>
-                <div class="video-format-card__choices" id="ai-video-choices" data-video-choices hidden></div>
               </article>
               <article class="video-format-card">
-                <button type="button" class="video-format-card__media video-format-card__media--personal" data-video-group="out-of-the-box" aria-controls="out-of-the-box-video-choices" aria-expanded="false" aria-label="Show Out of the Box video choices">
+                <button type="button" class="video-format-card__media video-format-card__media--personal" data-video-group="out-of-the-box" aria-haspopup="dialog" aria-controls="video-picker" aria-label="Choose an Out of the Box video to play">
                   <img src="assets/videos/out-of-the-box.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async" />
                   <span class="video-format-card__play" aria-hidden="true"></span>
                   <span class="video-format-card__badge">2 videos</span>
@@ -511,7 +510,6 @@
                   <h3>Out of the Box</h3>
                   <p>Choose either of two conversation-led videos for a fresh perspective.</p>
                 </div>
-                <div class="video-format-card__choices" id="out-of-the-box-video-choices" data-video-choices hidden></div>
               </article>
               <article class="video-format-card">
                 <button type="button" class="video-format-card__media video-format-card__media--personal" data-video="assets/videos/personal.mp4" aria-label="Play Personal Branding sample video">
@@ -569,6 +567,16 @@
             <button type="submit" class="video-modal__close" aria-label="Close video">&times;</button>
           </form>
           <video class="video-modal__player" controls playsinline preload="none"></video>
+        </dialog>
+        <dialog class="video-picker" id="video-picker" data-video-picker aria-labelledby="video-picker-title">
+          <form method="dialog">
+            <button type="submit" class="video-picker__close" aria-label="Close video choices">&times;</button>
+          </form>
+          <div class="video-picker__heading">
+            <span class="eyebrow">Choose a video</span>
+            <h2 id="video-picker-title" data-video-picker-title>Select a sample</h2>
+          </div>
+          <div class="video-picker__options" data-video-picker-options></div>
         </dialog>
         <script type="application/json" data-video-library>
           {

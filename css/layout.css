@@ -74,6 +74,7 @@
   width: min(100%, 420px);
   justify-self: end;
   isolation: isolate;
+  transform: translateY(48px);
 }
 
 .client-marquee-section {
@@ -296,7 +297,7 @@
 
 @media (max-width: 768px) {
   .hero {
-    padding: 142px 0 42px;
+    padding: 156px 0 42px;
   }
 
   .hero {
@@ -328,6 +329,7 @@
 
   .hero-visual {
     min-height: 0;
+    transform: none;
   }
 
   .hero-actions {
