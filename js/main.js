@@ -547,15 +547,84 @@ if (sections.length && navLinks.length) {
 }
 
 const videoModal = document.querySelector("[data-video-modal]");
+const videoPicker = document.querySelector("[data-video-picker]");
+const videoLibraryElement = document.querySelector("[data-video-library]");
 
 if (videoModal) {
   const player = videoModal.querySelector("video");
+  const pickerTitle = videoPicker?.querySelector("[data-video-picker-title]");
+  const pickerOptions = videoPicker?.querySelector("[data-video-picker-options]");
+  let videoLibrary = {};
+
+  try {
+    videoLibrary = JSON.parse(videoLibraryElement?.textContent || "{}");
+  } catch (error) {
+    console.error("Could not read the video choices.", error);
+  }
+
+  const playVideo = (source) => {
+    if (!source) {
+      return;
+    }
+
+    player.src = source;
+    videoModal.showModal();
+    player.play().catch(() => {});
+  };
+
+  document.querySelectorAll("[data-video-group]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!videoPicker || !pickerTitle || !pickerOptions) {
+        return;
+      }
+
+      const videos = videoLibrary[button.dataset.videoGroup] || [];
+      const category = button.closest(".video-format-card")?.querySelector("h3")?.textContent.trim();
+      pickerTitle.textContent = category ? `Choose a ${category} video` : "Choose a sample";
+      pickerOptions.replaceChildren();
+
+      videos.forEach((video) => {
+        const option = document.createElement("button");
+        option.type = "button";
+        option.className = "video-picker__option";
+        option.dataset.selectedVideo = video.src;
+        option.setAttribute("aria-label", `Play ${video.title}`);
+
+        const poster = document.createElement("img");
+        poster.src = video.poster;
+        poster.alt = "";
+        poster.width = 360;
+        poster.height = 640;
+        poster.loading = "lazy";
+        poster.decoding = "async";
+
+        const label = document.createElement("span");
+        label.textContent = video.title;
+
+        option.append(poster, label);
+        pickerOptions.append(option);
+      });
+
+      if (videos.length && !videoPicker.open) {
+        videoPicker.showModal();
+      }
+    });
+  });
+
+  pickerOptions?.addEventListener("click", (event) => {
+    const option = event.target.closest("[data-selected-video]");
+    if (!option) {
+      return;
+    }
+
+    const source = option.dataset.selectedVideo;
+    videoPicker.close();
+    playVideo(source);
+  });
 
   document.querySelectorAll("[data-video]").forEach((button) => {
     button.addEventListener("click", () => {
-      player.src = button.dataset.video;
-      videoModal.showModal();
-      player.play().catch(() => {});
+      playVideo(button.dataset.video);
     });
   });
 
@@ -563,6 +632,12 @@ if (videoModal) {
   videoModal.addEventListener("click", (event) => {
     if (event.target === videoModal) {
       videoModal.close();
+    }
+  });
+
+  videoPicker?.addEventListener("click", (event) => {
+    if (event.target === videoPicker) {
+      videoPicker.close();
     }
   });
 

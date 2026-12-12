@@ -1,7 +1,7 @@
 .hero {
   position: relative;
   min-height: 100svh;
-  padding: 122px 0 54px;
+  padding: 190px 0 54px;
   display: flex;
   align-items: center;
   z-index: 2;
@@ -296,7 +296,7 @@
 
 @media (max-width: 768px) {
   .hero {
-    padding: 108px 0 42px;
+    padding: 142px 0 42px;
   }
 
   .hero {
@@ -374,7 +374,7 @@
 /* Cross-device refinement */
 .hero-grid > *, .about-layout > *, .process-layout > *, .services-showcase__body > *, .footer-grid > * { min-width: 0; }
 @media (min-width: 769px) and (max-width: 1050px) {
-  .hero { min-height: auto; padding: 126px 0 56px; }
+  .hero { min-height: auto; padding: 170px 0 56px; }
   .hero-grid { gap: 36px; }
   .hero-text h1 { font-size: clamp(2.65rem, 4.5vw, 3.55rem); }
   .section { padding: 92px 0; }
@@ -383,7 +383,7 @@
 }
 @media (max-width: 480px) {
   .hero {
-    padding: 104px 0 30px;
+    padding: 136px 0 30px;
   }
 
   .hero-grid {
@@ -497,7 +497,7 @@
   }
 
   .hero {
-    padding-top: 88px;
+    padding-top: 120px;
   }
 
   .hero-text {
