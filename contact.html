@@ -38,7 +38,7 @@
 
   <style>
     .contact-shell {
-        padding: 140px 0 100px;
+        padding: 150px 0 100px;
     }
     .contact-layout {
         display: grid;
@@ -61,7 +61,7 @@
         top: 110px;
     }
     .contact-card {
-        padding: 34px;
+        padding: clamp(26px, 3vw, 40px);
     }
     .contact-card h1 {
         margin-bottom: 12px;
@@ -139,6 +139,7 @@
         margin: 0;
         color: var(--text-main);
         font-size: 1.1rem;
+        scroll-margin-top: 120px;
     }
     .contact-progress {
         display: grid;
@@ -235,14 +236,43 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 18px;
+        gap: 14px;
         flex-wrap: wrap;
     }
     .contact-submit .btn {
-        min-width: 210px;
+        min-width: 190px;
+        min-height: 54px;
     }
     .contact-submit [data-step-prev] {
         margin-right: auto;
+        border-color: rgba(var(--ink-rgb), 0.16);
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--text-main);
+        box-shadow: none;
+    }
+    .contact-submit [data-step-prev]:hover {
+        border-color: rgba(var(--brand-primary-rgb), 0.42);
+        background: #fff;
+    }
+    .contact-submit [data-step-next]:not([hidden]) {
+        margin-left: auto;
+    }
+    .contact-submit [hidden] {
+        display: none !important;
+    }
+    .contact-home-link {
+        min-height: 46px;
+        padding: 10px 18px;
+        border: 1px solid rgba(var(--brand-primary-rgb), 0.2);
+        background: rgba(255, 255, 255, 0.64);
+        color: var(--text-main);
+        font-size: 0.92rem;
+        text-decoration: none;
+        box-shadow: 0 8px 20px rgba(var(--ink-rgb), 0.06);
+    }
+    .contact-home-link:hover {
+        border-color: rgba(var(--brand-primary-rgb), 0.42);
+        background: #fff;
     }
     .contact-note {
         max-width: 360px;
@@ -291,7 +321,7 @@
     }
     @media (max-width: 768px) {
         .contact-shell {
-            padding: 116px 0 72px;
+            padding: 112px 0 72px;
         }
         .contact-card,
         .contact-panel {
@@ -361,7 +391,7 @@
       </a>
     </div>
     <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation">
-      <a href="index.html">Back to Home</a>
+      <a href="index.html" class="btn contact-home-link"><span aria-hidden="true">&larr;</span> Back to Home</a>
     </nav>
     <button type="button" class="menu-toggle" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">&#9776;</button>
   </div>
@@ -550,8 +580,8 @@
           </div>
         </div>
         <div class="contact-submit">
-          <button class="btn btn-ghost" type="button" data-step-prev hidden>Back</button>
-          <button class="btn btn-primary" type="button" data-step-next>Continue to project</button>
+          <button class="btn btn-ghost" type="button" data-step-prev hidden><span aria-hidden="true">&larr;</span> Back</button>
+          <button class="btn btn-primary" type="button" data-step-next>Continue to project <span aria-hidden="true">&rarr;</span></button>
           <button class="btn btn-primary" type="submit" data-step-submit hidden>Send Inquiry</button>
         </div>
         <p class="contact-status" id="contact-status" aria-live="polite"></p>

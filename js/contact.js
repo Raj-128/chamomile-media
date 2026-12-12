@@ -9,9 +9,6 @@ const contactForm = document.querySelector("#contact-form");
 const contactStatus = document.querySelector("#contact-status");
 const contactSubmitButton = contactForm?.querySelector("button[type='submit']");
 const contactSteps = Array.from(document.querySelectorAll("[data-contact-step]"));
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const supportsPointerTilt =
-  window.matchMedia("(hover: hover) and (pointer: fine)").matches && !prefersReducedMotion;
 
 if (toggle && nav) {
   toggle.setAttribute("aria-expanded", "false");
@@ -183,7 +180,7 @@ if (contactForm && contactSteps.length) {
     return invalidFields.length === 0;
   };
 
-  const showStep = (stepIndex) => {
+  const showStep = (stepIndex, focusHeading = true) => {
     activeStep = Math.min(Math.max(stepIndex, 0), contactSteps.length - 1);
     contactSteps.forEach((step, index) => {
       step.hidden = index !== activeStep;
@@ -208,7 +205,9 @@ if (contactForm && contactSteps.length) {
       contactSubmitButton.hidden = activeStep !== contactSteps.length - 1;
     }
 
-    contactSteps[activeStep].querySelector(".contact-step__title")?.focus();
+    if (focusHeading) {
+      contactSteps[activeStep].querySelector(".contact-step__title")?.focus();
+    }
   };
 
   const clearValidationStatus = () => {
@@ -283,7 +282,7 @@ if (contactForm && contactSteps.length) {
     });
   });
 
-  showStep(0);
+  showStep(0, false);
 }
 
 if (contactForm && contactSubmitButton && contactStatus) {
@@ -307,37 +306,5 @@ if (contactForm && contactSubmitButton && contactStatus) {
     contactSubmitButton.textContent = "Sending...";
     contactStatus.textContent = "Sending your inquiry to Chamomile Media...";
     contactStatus.dataset.state = "pending";
-  });
-}
-
-const motionSurfaces = Array.from(
-  document.querySelectorAll(".contact-card, .contact-panel, .contact-point, .contact-option")
-);
-
-if (supportsPointerTilt && motionSurfaces.length) {
-  const resetSurfaceTilt = (surface) => {
-    surface.style.removeProperty("transform");
-  };
-
-  motionSurfaces.forEach((surface) => {
-    surface.addEventListener("mousemove", (event) => {
-      const bounds = surface.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width;
-      const y = (event.clientY - bounds.top) / bounds.height;
-      const rotateY = (x - 0.5) * 8;
-      const rotateX = (0.5 - y) * 8;
-
-      surface.style.transform =
-        `perspective(1200px) rotateX(${rotateX.toFixed(2)}deg) ` +
-        `rotateY(${rotateY.toFixed(2)}deg) translateY(-6px)`;
-    });
-
-    surface.addEventListener("mouseleave", () => {
-      resetSurfaceTilt(surface);
-    });
-
-    surface.addEventListener("blur", () => {
-      resetSurfaceTilt(surface);
-    });
   });
 }
